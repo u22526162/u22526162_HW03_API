@@ -9,7 +9,7 @@ using Assignment3_API.Models;
 
 namespace Assignment3_API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("products/types")]
     [ApiController]
     public class ProductTypesController : ControllerBase
     {
