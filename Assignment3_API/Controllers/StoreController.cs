@@ -33,7 +33,7 @@ namespace u22526162_HW03_API.Controllers
                 p.Price,
                 p.Description,
                 Brand = p.Brand.Name,
-                ProductType = p.ProductType.Name,
+                Type = p.ProductType.Name,
             p.Image
             })
             .ToListAsync();
