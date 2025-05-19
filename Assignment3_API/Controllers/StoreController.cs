@@ -103,7 +103,7 @@ namespace Assignment3_API.Controllers
                 .Select(p => new
                 {
                     p.Name,
-                    Price = p.Price.ToString("C2", new System.Globalization.CultureInfo("en-ZA")),
+                    p.Price,
                     Brand = p.Brand.Name,
                     Type = p.ProductType.Name,
                     p.Description,
