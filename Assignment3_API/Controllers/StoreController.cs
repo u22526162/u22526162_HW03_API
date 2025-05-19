@@ -5,9 +5,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Assignment3_API.Models;
+using u22526162_HW03_API.Models;
+using u22526162_HW03_API.Models;
 
-namespace Assignment3_API.Controllers
+namespace u22526162_HW03_API.Controllers
 {
     [Route("products")] //changed from default to be more intuitive
     [ApiController]
@@ -31,7 +32,7 @@ namespace Assignment3_API.Controllers
                 p.ProductId,
                 p.Name,
                 p.Price,
-                Description = p.Description,
+                p.Description,
                 Brand = p.Brand.Name,
                 ProductType = p.ProductType.Name,
             p.Image

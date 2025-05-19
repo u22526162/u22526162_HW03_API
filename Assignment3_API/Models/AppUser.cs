@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace Assignment3_API.Models
+namespace u22526162_HW03_API.Models
 {
     public class AppUser: IdentityUser
     {

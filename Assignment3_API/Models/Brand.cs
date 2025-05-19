@@ -1,4 +1,6 @@
-﻿namespace Assignment3_API.Models
+﻿using u22526162_HW03_API.Models;
+
+namespace u22526162_HW03_API.Models
 {
     public class Brand : BaseEntity
     {

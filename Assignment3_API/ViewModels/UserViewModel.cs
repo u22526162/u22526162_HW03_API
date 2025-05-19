@@ -1,4 +1,4 @@
-﻿namespace Assignment3_API.ViewModels
+﻿namespace u22526162_HW03_API.ViewModels
 {
     public class UserViewModel
     {

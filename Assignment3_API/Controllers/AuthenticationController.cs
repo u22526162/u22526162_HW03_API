@@ -1,11 +1,11 @@
-﻿using Assignment3_API.Models;
-using Assignment3_API.ViewModels;
+﻿using u22526162_HW03_API.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using u22526162_HW03_API.Models;
 
 [Route("user")]
 [ApiController]

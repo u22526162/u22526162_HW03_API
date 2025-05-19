@@ -1,8 +1,8 @@
-﻿using Assignment3_API.Models;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
+using u22526162_HW03_API.Models;
 
-namespace Assignment3_API.Factory
+namespace u22526162_HW03_API.Factory
 {
     public class AppUserClaimsPrincipalFactory: UserClaimsPrincipalFactory<AppUser, IdentityRole>
     {

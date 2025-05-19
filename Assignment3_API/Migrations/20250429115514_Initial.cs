@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Assignment3_API.Migrations
+namespace u22526162_HW03_API.Migrations
 {
     /// <inheritdoc />
     public partial class Initial : Migration

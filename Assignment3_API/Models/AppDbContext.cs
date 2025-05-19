@@ -2,8 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Reflection.Emit;
+using u22526162_HW03_API.Models;
 
-namespace Assignment3_API.Models
+namespace u22526162_HW03_API.Models
 {
     public class AppDbContext : IdentityDbContext<AppUser>
     {
