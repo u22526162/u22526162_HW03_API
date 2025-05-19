@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using u22526162_HW03_API.Models;
-using u22526162_HW03_API.Models;
 
 namespace u22526162_HW03_API.Controllers
 {
