@@ -23,20 +23,22 @@ namespace Assignment3_API.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
         {
-            return await _context.Products.ToListAsync();
-        }
-
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Product>> GetProduct(int id)
-        {
-            var product = await _context.Products.FindAsync(id);
-
-            if (product == null)
+            var products = await _context.Products
+            .Include(p => p.Brand)
+            .Include(p => p.ProductType)
+            .Select(p => new
             {
-                return NotFound();
-            }
+                p.ProductId,
+                p.Name,
+                p.Price,
+                Description = p.Description,
+                Brand = p.Brand.Name,
+                ProductType = p.ProductType.Name,
+            p.Image
+            })
+            .ToListAsync();
 
-            return product;
+            return Ok(products);
         }
 
         [HttpPost]
@@ -49,8 +51,7 @@ namespace Assignment3_API.Controllers
         }
 
         [HttpGet("productCountByBrand")]
-        public async Task<ActionResult<IEnumerable<object>>> GetProductCountByBrand()
-        {
+        public async Task<ActionResult<IEnumerable<object>>> GetProductCountByBrand() {
             var result = await _context.Products
                 .Include(p => p.Brand)
                 .GroupBy(p => p.Brand.Name)
@@ -65,8 +66,7 @@ namespace Assignment3_API.Controllers
         }
 
         [HttpGet("productCountByType")]
-        public async Task<ActionResult<IEnumerable<object>>> GetProductCountByType()
-        {
+        public async Task<ActionResult<IEnumerable<object>>> GetProductCountByType() {
             var result = await _context.Products
                 .Include(p => p.ProductType)
                 .GroupBy(p => p.ProductType.Name)
@@ -81,8 +81,7 @@ namespace Assignment3_API.Controllers
         }
 
         [HttpGet("topTenExpensiveProducts")]
-        public async Task<ActionResult<IEnumerable<Product>>> GetTopExpensiveProducts()
-        {
+        public async Task<ActionResult<IEnumerable<Product>>> GetTopExpensiveProducts() {
             var result = await _context.Products
                 .Include(p => p.Brand)
                 .Include(p => p.ProductType)
@@ -94,16 +93,12 @@ namespace Assignment3_API.Controllers
                     Price = p.Price.ToString("C2", new System.Globalization.CultureInfo("en-ZA")),
                     Brand = p.Brand.Name,
                     Type = p.ProductType.Name,
-                    p.Description
+                    p.Description,
+                    p.Image
                 })
                 .ToListAsync();
 
             return Ok(result);
-        }
-
-        private bool ProductExists(int id)
-        {
-            return _context.Products.Any(e => e.ProductId == id);
         }
     }
 }
